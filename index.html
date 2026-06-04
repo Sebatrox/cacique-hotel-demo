@@ -508,10 +508,174 @@
     <p>Urb. Miraflores, Guillermo Irazola C-23, Castilla &middot; Piura, Perú</p>
     <p>(073) 346195 &nbsp;&middot;&nbsp; (073) 346201 &nbsp;&middot;&nbsp; caciquehotelpiura@gmail.com</p>
     <p class="footer__copy">&copy; 2026 Cacique Hotel. Todos los derechos reservados.</p>
+    <button class="footer__privacy" id="privacy-btn" aria-label="Ver Política de Privacidad">Política de Privacidad</button>
+    <button class="footer__reclamaciones" id="reclamaciones-btn-footer" aria-label="Abrir Libro de Reclamaciones">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      Libro de Reclamaciones
+    </button>
   </div>
 </footer>
 
-<script src="main.js?v=20260602"></script>
+<!-- POLÍTICA DE PRIVACIDAD — MODAL -->
+<div id="privacy-modal" class="reclam-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title" hidden>
+  <div class="reclam-modal__overlay" id="privacy-overlay"></div>
+  <div class="reclam-modal__box">
+    <button class="reclam-modal__close" id="privacy-close" aria-label="Cerrar">&times;</button>
+    <div class="reclam-modal__header">
+      <div class="reclam-modal__icon" style="background:var(--accent);" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div>
+        <h3 id="privacy-title">Política de Privacidad</h3>
+        <p>Ley N° 29733 · Ley de Protección de Datos Personales del Perú</p>
+      </div>
+    </div>
+    <div class="privacy-content">
+      <h4>1. Responsable del tratamiento</h4>
+      <p>Cacique Hotel Piura, con domicilio en Urb. Miraflores, Guillermo Irazola C-23, Castilla, Piura — Perú. Correo: caciquehotelpiura@gmail.com. Teléfono: (073) 346201.</p>
+
+      <h4>2. Datos personales que recopilamos</h4>
+      <p>A través del Libro de Reclamaciones virtual recopilamos: nombre completo, número de documento de identidad (DNI / CE / Pasaporte), domicilio, correo electrónico y teléfono. Estos datos son proporcionados voluntariamente por el usuario.</p>
+
+      <h4>3. Finalidad del tratamiento</h4>
+      <p>Los datos personales recopilados se utilizan exclusivamente para:</p>
+      <ul>
+        <li>Gestionar y dar respuesta a reclamos y quejas ingresados al Libro de Reclamaciones, conforme a la Ley N° 29571.</li>
+        <li>Cumplir con las obligaciones legales ante el INDECOPI en caso de fiscalización.</li>
+      </ul>
+
+      <h4>4. Tiempo de conservación</h4>
+      <p>Los registros del Libro de Reclamaciones se conservan por un período mínimo de <strong>2 años</strong> desde la fecha de ingreso, conforme al D.S. N° 011-2011-PCM y sus modificatorias.</p>
+
+      <h4>5. Compartición de datos</h4>
+      <p>Los datos personales no se comparten con terceros con fines comerciales. Solo podrán ser entregados al INDECOPI o autoridad competente cuando así lo requieran en el ejercicio de sus funciones de supervisión y fiscalización.</p>
+
+      <h4>6. Derechos del titular</h4>
+      <p>Conforme a la Ley N° 29733, usted tiene derecho a:</p>
+      <ul>
+        <li><strong>Acceso:</strong> conocer qué datos suyos tenemos registrados.</li>
+        <li><strong>Rectificación:</strong> corregir datos inexactos o incompletos.</li>
+        <li><strong>Cancelación:</strong> solicitar la eliminación de sus datos cuando ya no sean necesarios.</li>
+        <li><strong>Oposición:</strong> oponerse al tratamiento de sus datos en casos justificados.</li>
+      </ul>
+      <p>Para ejercer estos derechos, escríbanos a <strong>caciquehotelpiura@gmail.com</strong> indicando su nombre completo y el derecho que desea ejercer. Responderemos en un plazo máximo de 20 días hábiles.</p>
+
+      <h4>7. Seguridad</h4>
+      <p>Adoptamos medidas técnicas y organizativas para proteger sus datos personales contra acceso no autorizado, pérdida o divulgación indebida.</p>
+
+      <h4>8. Actualización</h4>
+      <p>Esta política puede actualizarse en cualquier momento. La versión vigente estará siempre disponible en esta página web. Última actualización: junio 2026.</p>
+    </div>
+  </div>
+</div>
+
+<!-- LIBRO DE RECLAMACIONES — BOTÓN FLOTANTE -->
+<button id="reclamaciones-btn" class="reclamaciones-fab" aria-label="Abrir Libro de Reclamaciones">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+  <span>Libro de<br>Reclamaciones</span>
+</button>
+
+<!-- LIBRO DE RECLAMACIONES — MODAL -->
+<div id="reclamaciones-modal" class="reclam-modal" role="dialog" aria-modal="true" aria-labelledby="reclam-title" hidden>
+  <div class="reclam-modal__overlay" id="reclam-overlay"></div>
+  <div class="reclam-modal__box">
+
+    <button class="reclam-modal__close" id="reclam-close" aria-label="Cerrar">&times;</button>
+
+    <div class="reclam-modal__header">
+      <div class="reclam-modal__icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <div>
+        <h3 id="reclam-title">Libro de Reclamaciones</h3>
+        <p>Ley N° 29571 · Código de Protección y Defensa del Consumidor</p>
+      </div>
+    </div>
+
+    <p class="reclam-modal__aviso">
+      El establecimiento dará respuesta a su reclamo o queja en un plazo máximo de <strong>15 días hábiles</strong>, conforme al D.S. N° 101-2022-PCM. Recibirás una copia de este registro en tu correo electrónico.
+    </p>
+
+    <!-- FORMULARIO — acción: reemplaza YOUR_FORM_ID con tu ID de Formspree -->
+    <form id="reclam-form" class="reclam-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+
+      <input type="hidden" name="establecimiento" value="Cacique Hotel Piura">
+      <input type="hidden" name="fecha" id="reclam-fecha">
+      <input type="hidden" name="codigo_reclamo" id="reclam-codigo">
+      <input type="hidden" name="_replyto" id="reclam-replyto">
+      <input type="hidden" name="_subject" id="reclam-subject">
+
+      <div class="reclam-form__row">
+        <div class="reclam-form__group">
+          <label for="reclam-nombre">Nombre completo *</label>
+          <input type="text" id="reclam-nombre" name="nombre" required placeholder="Tu nombre completo">
+        </div>
+        <div class="reclam-form__group">
+          <label for="reclam-dni">DNI / CE / Pasaporte *</label>
+          <input type="text" id="reclam-dni" name="documento" required placeholder="Número de documento">
+        </div>
+      </div>
+
+      <div class="reclam-form__row">
+        <div class="reclam-form__group">
+          <label for="reclam-email">Correo electrónico *</label>
+          <input type="email" id="reclam-email" name="email" required placeholder="tu@email.com">
+        </div>
+        <div class="reclam-form__group">
+          <label for="reclam-telefono">Teléfono / Celular *</label>
+          <input type="tel" id="reclam-telefono" name="telefono" required placeholder="987 654 321">
+        </div>
+      </div>
+
+      <div class="reclam-form__group">
+        <label for="reclam-domicilio">Domicilio *</label>
+        <input type="text" id="reclam-domicilio" name="domicilio" required placeholder="Dirección completa">
+      </div>
+
+      <div class="reclam-form__row">
+        <div class="reclam-form__group">
+          <label for="reclam-tipo">Tipo de registro *</label>
+          <select id="reclam-tipo" name="tipo" required>
+            <option value="" disabled selected>Selecciona una opción</option>
+            <option value="Reclamo">Reclamo (disconformidad con el servicio o producto)</option>
+            <option value="Queja">Queja (mala atención o trato)</option>
+          </select>
+        </div>
+        <div class="reclam-form__group">
+          <label for="reclam-servicio">Servicio o bien contratado *</label>
+          <input type="text" id="reclam-servicio" name="servicio" required placeholder="Ej: Habitación doble, restaurante">
+        </div>
+      </div>
+
+      <div class="reclam-form__group">
+        <label for="reclam-detalle">Descripción del reclamo o queja *</label>
+        <textarea id="reclam-detalle" name="descripcion" required rows="4" placeholder="Describe con detalle lo sucedido..."></textarea>
+      </div>
+
+      <div class="reclam-form__group">
+        <label for="reclam-pedido">¿Qué solución esperas? *</label>
+        <textarea id="reclam-pedido" name="pedido" required rows="2" placeholder="Indica qué esperas como solución..."></textarea>
+      </div>
+
+      <p class="reclam-form__legal">
+        Al enviar este formulario autorizo el tratamiento de mis datos personales conforme a la
+        Ley N° 29733 — Ley de Protección de Datos Personales del Perú.
+      </p>
+
+      <button type="submit" class="reclam-form__submit">Enviar Reclamo / Queja</button>
+    </form>
+
+    <div id="reclam-success" class="reclam-success" hidden>
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+      <h4>Registro recibido</h4>
+      <p id="reclam-success-msg">Tu reclamo/queja ha sido registrado correctamente. Recibirás una copia en tu correo. El establecimiento responderá en un plazo máximo de <strong>15 días hábiles</strong> conforme al D.S. N° 101-2022-PCM.</p>
+      <p id="reclam-codigo-display" class="reclam-success__codigo"></p>
+    </div>
+
+  </div>
+</div>
+
+<script src="main.js?v=20260603"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

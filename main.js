@@ -65,10 +65,97 @@
     }, 6000);
   }
 
+  function initPrivacy() {
+    var modal   = document.getElementById('privacy-modal');
+    var btn     = document.getElementById('privacy-btn');
+    var close   = document.getElementById('privacy-close');
+    var overlay = document.getElementById('privacy-overlay');
+    if (!modal || !btn) return;
+    btn.addEventListener('click', function () { modal.hidden = false; document.body.style.overflow = 'hidden'; });
+    function cerrar() { modal.hidden = true; document.body.style.overflow = ''; }
+    if (close)   close.addEventListener('click', cerrar);
+    if (overlay) overlay.addEventListener('click', cerrar);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) cerrar(); });
+  }
+
+  function initReclamaciones() {
+    var modal      = document.getElementById('reclamaciones-modal');
+    var btnFab     = document.getElementById('reclamaciones-btn');
+    var btnFooter  = document.getElementById('reclamaciones-btn-footer');
+    var btnClose   = document.getElementById('reclam-close');
+    var overlay    = document.getElementById('reclam-overlay');
+    var form       = document.getElementById('reclam-form');
+    var success    = document.getElementById('reclam-success');
+    var fechaInput = document.getElementById('reclam-fecha');
+    if (!modal) return;
+
+    function generarCodigo() {
+      var ahora = new Date();
+      var año   = ahora.getFullYear();
+      var mes   = String(ahora.getMonth() + 1).padStart(2, '0');
+      var dia   = String(ahora.getDate()).padStart(2, '0');
+      var rand  = Math.floor(Math.random() * 90000) + 10000;
+      return 'REC-' + año + mes + dia + '-' + rand;
+    }
+
+    function openModal() {
+      var ahora = new Date();
+      if (fechaInput) fechaInput.value = ahora.toLocaleDateString('es-PE', { year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit' });
+      var codigo = generarCodigo();
+      var codigoInput = document.getElementById('reclam-codigo');
+      if (codigoInput) codigoInput.value = codigo;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    if (btnFab)    btnFab.addEventListener('click', openModal);
+    if (btnFooter) btnFooter.addEventListener('click', openModal);
+    if (btnClose)  btnClose.addEventListener('click', closeModal);
+    if (overlay)   overlay.addEventListener('click', closeModal);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) closeModal();
+    });
+
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var emailInput   = document.getElementById('reclam-email');
+        var replyto      = document.getElementById('reclam-replyto');
+        var subjectInput = document.getElementById('reclam-subject');
+        var codigoInput  = document.getElementById('reclam-codigo');
+        var codigo       = codigoInput ? codigoInput.value : '';
+        if (replyto && emailInput)   replyto.value = emailInput.value;
+        if (subjectInput && codigo)  subjectInput.value = 'Libro de Reclamaciones Cacique Hotel — ' + codigo;
+        var data = new FormData(form);
+        fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+          .then(function (res) {
+            if (res.ok) {
+              var codigoDisplay = document.getElementById('reclam-codigo-display');
+              if (codigoDisplay && codigo) codigoDisplay.textContent = 'Código de seguimiento: ' + codigo;
+              form.hidden = true;
+              if (success) success.hidden = false;
+            } else {
+              alert('Hubo un error al enviar. Por favor intenta nuevamente.');
+            }
+          })
+          .catch(function () {
+            alert('Sin conexión. Por favor verifica tu internet e intenta nuevamente.');
+          });
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     safe(initNav);
     safe(initHero);
     safe(initReveal);
+    safe(initPrivacy);
+    safe(initReclamaciones);
   });
 
 }());
