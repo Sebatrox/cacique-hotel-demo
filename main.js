@@ -20,6 +20,7 @@
     burger.addEventListener('click', function () {
       var open = burger.classList.toggle('open');
       links.classList.toggle('open', open);
+      document.body.classList.toggle('menu-open', open);
       burger.setAttribute('aria-expanded', String(open));
     });
 
@@ -27,6 +28,7 @@
       a.addEventListener('click', function () {
         burger.classList.remove('open');
         links.classList.remove('open');
+        document.body.classList.remove('menu-open');
         burger.setAttribute('aria-expanded', 'false');
       });
     });

@@ -650,20 +650,41 @@ a { color: inherit; }
   .nav__links {
     display: none;
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
     background: var(--white);
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 36px;
     z-index: 105;
+    overflow: hidden;
   }
-  .nav__links.open { display: flex; }
+  .nav__links.open {
+    display: flex;
+  }
+  body.menu-open {
+    overflow: hidden;
+  }
   .nav__links a { color: var(--ink) !important; font-size: 18px; letter-spacing: 0.08em; }
   .nav__cta { display: none; }
-  .nav__burger { display: block; margin-left: auto; margin-right: 0; }
-  .nav__inner { justify-content: space-between; width: 100%; }
+  .nav__burger {
+    display: block;
+    margin-left: auto;
+    margin-right: 0;
+    padding: 8px;
+  }
+  .nav__inner { justify-content: space-between; width: 100%; gap: 16px; }
+  .nav__logo img { height: 32px; }
 
+  .hero__bg { background-position: 65% center; }
   .hero__title { font-size: 60px; }
 
   .stats { flex-wrap: wrap; }

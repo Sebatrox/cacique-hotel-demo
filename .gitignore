@@ -1,0 +1,20 @@
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude Code local config
+.claude/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules/
