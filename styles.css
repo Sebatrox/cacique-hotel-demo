@@ -660,7 +660,7 @@ a { color: inherit; }
   .nav__links.open { display: flex; }
   .nav__links a { color: var(--ink) !important; font-size: 18px; letter-spacing: 0.08em; }
   .nav__cta { display: none; }
-  .nav__burger { display: block; }
+  .nav__burger { display: block; margin-left: auto; }
 
   .hero__title { font-size: 60px; }
 
